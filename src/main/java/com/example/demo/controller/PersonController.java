@@ -1,0 +1,23 @@
+package com.example.demo.controller;
+
+import com.example.demo.entity.Person;
+import com.example.demo.repository.PersonRepository;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/persons")
+public class PersonController {
+
+    private final PersonRepository repository;
+
+    public PersonController(PersonRepository repository) {
+        this.repository = repository;
+    }
+
+    @GetMapping("/by-city")
+    public List<Person> getByCity(@RequestParam String city) {
+        return repository.getPersonsByCity(city);
+    }
+}
